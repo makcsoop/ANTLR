@@ -1,0 +1,96 @@
+создание шаблонов   
+antlr4 -Dlanguage=Cpp -visitor SimpleProgram.g4
+
+сбоока проекта
+cd /Users/macbook/Desktop/LABS/ANTLR
+rm -rf build
+mkdir build
+cd build
+cmake ..
+make
+
+Запуск программы 
+./SimpleProgram 
+
+// генерация графического интерфейса
+cd /Users/macbook/Desktop/LABS/ANTLR/grammar
+rm -f SimpleProgram*.java SimpleProgram*.class
+antlr4 SimpleProgram.g4
+javac -cp ".:/opt/homebrew/Cellar/antlr/4.13.2/antlr-4.13.2-complete.jar" SimpleProgram*.java
+grun SimpleProgram program -gui
+
+ввести программу и нажать ctrl+D
+
+Примеры программ:
+a = 10 - 2; 
+c = 20;
+if a > 1 
+    then b = 3; 
+else 
+    b = 2 - 1; 
+endif;
+
+
+a = 1 + 2; 
+if a < 1 
+    then b = 1; 
+else 
+    b = 2; 
+endif;
+
+
+if 10 > 5 
+    then a = 1; 
+else a = 0; 
+    endif; 
+if 10 == 10 
+    then b = 1; 
+else b = 0; 
+    endif;
+
+
+
+a = (5 + 3) * 2;
+b = a - 4;
+if b < 20 then 
+    print b; 
+else 
+    print 0; 
+endif;
+
+
+i = 1;
+sum = 0;
+while i <= 5 do
+    sum = sum + i;
+    i = i + 1;
+done;
+print sum;
+
+
+
+sum = 0;
+i = 0;
+for j = 1 to 5 do
+    while i <= 5 do
+        sum = sum + i;
+        i = i + 1;
+    done;
+    j = j + 1;
+    
+done;
+print sum;  
+
+
+x = 5;
+y = 10;
+if not x > y then
+    print 1;
+else
+    print 0;
+endif;
+
+
+
+
+
